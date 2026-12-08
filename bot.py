@@ -117,6 +117,19 @@ Examples:
 "write me a poem" -> {"type": "other", "price": null, "sale_price": null, "percent": null, "second_percent": null, "tax_percent": null}"""
 
 
+DEBUG = os.environ.get("BOT_DEBUG") == "1"   # BOT_DEBUG=1 python3 bot.py shows the raw model reply
+
+
+def parse_json(text):
+    """Get the JSON object out of the model's text, even if it added extra text around it."""
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)   # remove "thinking" if any
+    text = text.replace("```json", "").replace("```", "").strip()      # remove code fences
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end == -1:
+        raise ValueError("no JSON in the model reply: " + repr(text[:200]))
+    return json.loads(text[start:end + 1])
+
+
 def read_question(message):
     body = {
         "model": MODEL,
@@ -126,14 +139,17 @@ def read_question(message):
         "keep_alive": "30m",             # keep the model in memory between questions
         "options": {"temperature": 0,
                     "num_ctx": 2048,     # small context = less RAM, faster on a laptop
-                    "num_predict": 150}, # the JSON answer is short, stop early
+                    "num_predict": 300}, # the JSON answer is short, stop early
         "messages": [{"role": "system", "content": INSTRUCTIONS},
                      {"role": "user", "content": message}],
     }
     request = urllib.request.Request(HOST + "/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return json.loads(json.loads(response.read())["message"]["content"])
+    with urllib.request.urlopen(request, timeout=300) as response:
+        text = json.loads(response.read())["message"]["content"]
+    if DEBUG:
+        print("[model said]", text)
+    return parse_json(text)
 
 # ---------------------------------------------------------------------------
 # Step 3: Python checks the model's JSON before using it.
@@ -233,7 +249,11 @@ def check_values(kind, f):
 def reply(message):
     try:
         data = read_question(message)
-    except Exception:
+    except Exception as error:
+        if DEBUG:
+            print("[error]", type(error).__name__, error)
+            if hasattr(error, "read"):          # Ollama's own error message
+                print("[ollama]", error.read().decode(errors="replace"))
         return {"type": "clarify", "value": None,
                 "text": "Sorry, I did not understand. Please rephrase."}
 

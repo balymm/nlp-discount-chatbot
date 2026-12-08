@@ -18,6 +18,11 @@ without Ollama), `EXAM_NOTES.md` (architecture and answers for the handwritten e
    - `python check.py` → prints every `WRONG:` line and `N of 29 correct`
 5. Copy the score and 3 wrong answers (with reason and fix) into `REPORT.md`.
 
+## If every answer is "Sorry, I did not understand"
+Run `BOT_DEBUG=1 python3 bot.py`. It prints what the model really said (`[model said]`) and the
+error (`[error]`, `[ollama]`). Common causes: Ollama not running, model name wrong, old Ollama version
+(update it), or the first load took too long (just try again).
+
 ## If check.py shows wrong answers
 - Model picked the wrong type or number → add a short example line to `INSTRUCTIONS` in `bot.py`
   for that kind of message, run `check.py` again.
