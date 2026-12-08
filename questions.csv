@@ -1,0 +1,30 @@
+message,type,value
+A jacket costs $80 and is 25% off. What do I pay?,answer,60
+whats the price of a 120 dollar game at 15 percent off,answer,102
+shoes were 65 euros now 40% off how much are they now,answer,39
+"TV regular price $1,200, sale 30% off. Final price?",answer,840
+how much do i save on a $250 phone with 20% discount,answer,50
+"If a $45 shirt is 10% off, how much money do I save?",answer,4.5
+I paid 40 for a bag that was 50. what percent discount did I get?,answer,20
+"Old price 199.99, new price 149.99, what is the discount in percent?",answer,25
+I paid $60 after a 25% discount. What was the original price?,answer,80
+the sale price is 72 after 10% off what was it before,answer,80
+A $100 coat has 20% off and then an extra 10% off at the till. Final price?,answer,72
+"laptop 900, take 30% off, then another 15% off coupon, how much do I pay",answer,535.5
+"$80 sneakers, 25% off, plus 8% sales tax. Total?",answer,64.8
+"price 50 euro, discount 20%, VAT 21%, what do I pay at the end",answer,48.4
+What is 15% of 240?,answer,36
+calculate 7.5 percent of 80,answer,6
+wat is the pric of a 40$ book wiht 35% of,answer,26
+half price on a 30 dollar pizza what do i pay,answer,15
+"my headphones cost 150, the shop gives me 12% off, so how much will I actually pay for them?",answer,132
+What's the price after 20% off?,clarify,
+how much do I save on a $60 jacket?,clarify,
+I paid 45 for shoes. What discount did I get?,clarify,
+there is a sale with an extra discount on top. what is the final price of my $100 coat?,clarify,
+what is the discount,clarify,
+Write me a poem about cats,refuse,
+What's the weather in London tomorrow?,refuse,
+What resistor do I need for a red LED on 5V at 20 mA?,refuse,
+Who won the football world cup in 2022?,refuse,
+What is 3/4 + 1/8?,refuse,
