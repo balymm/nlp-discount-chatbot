@@ -10,6 +10,7 @@ Standard library only.
 import json
 import os
 import re
+import time
 import urllib.request
 
 MODEL = os.environ.get("OLLAMA_MODEL", "qwen3.5:9b-q4_K_M")
@@ -117,6 +118,7 @@ Examples:
 "write me a poem" -> {"type": "other", "price": null, "sale_price": null, "percent": null, "second_percent": null, "tax_percent": null}"""
 
 
+TIMEOUT = float(os.environ.get("BOT_TIMEOUT", "600"))   # seconds to wait for the model
 DEBUG = os.environ.get("BOT_DEBUG") == "1"   # BOT_DEBUG=1 python3 bot.py shows the raw model reply
 
 
@@ -145,10 +147,11 @@ def read_question(message):
     }
     request = urllib.request.Request(HOST + "/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=300) as response:
+    started = time.time()
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
         text = json.loads(response.read())["message"]["content"]
     if DEBUG:
-        print("[model said]", text)
+        print(f"[model said after {time.time() - started:.0f} s]", text)
     return parse_json(text)
 
 # ---------------------------------------------------------------------------
