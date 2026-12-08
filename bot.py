@@ -122,8 +122,11 @@ def read_question(message):
         "model": MODEL,
         "stream": False,
         "format": "json",
-        "think": False,
-        "options": {"temperature": 0},
+        "think": False,                  # no long "thinking": much faster
+        "keep_alive": "30m",             # keep the model in memory between questions
+        "options": {"temperature": 0,
+                    "num_ctx": 2048,     # small context = less RAM, faster on a laptop
+                    "num_predict": 150}, # the JSON answer is short, stop early
         "messages": [{"role": "system", "content": INSTRUCTIONS},
                      {"role": "user", "content": message}],
     }
@@ -267,6 +270,8 @@ if __name__ == "__main__":
     print(price_with_tax(80, 25, 8))      # 64.8
     print(percent_of(15, 240))            # 36.0
     # Chat with the bot (needs Ollama running):
+    print("Loading the model (the first answer can take a minute)...")
+    print("Bot:", reply("A jacket costs $80 and is 25% off. What do I pay?"))
     while True:
         try:
             text = input("You: ")
